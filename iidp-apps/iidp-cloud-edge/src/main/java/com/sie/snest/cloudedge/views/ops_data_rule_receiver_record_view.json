@@ -1,0 +1,161 @@
+{
+  "views": {
+    "ops_data_rule_receiver_record_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "接收端名称",
+            "name": "receiverName"
+          },
+          {
+            "displayName": "接收端别名",
+            "name": "receiverAlias"
+          },
+          {
+            "displayName": "接收端",
+            "name": "receiver"
+          },
+          {
+            "displayName": "审批状态",
+            "name": "confirmStatus"
+          },
+          {
+            "displayName": "启用状态",
+            "name": "isEnabled"
+          },
+          {
+            "displayName": "rule",
+            "name": "rule"
+          }
+        ],
+        "tabs": [],
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule_receiver_record",
+      "name": "规则接收端记录-表单",
+      "type": "form"
+    },
+    "ops_data_rule_receiver_record_grid": {
+      "body": {
+        "buttons": [
+          {
+            "action": "syncData",
+            "auth": "search",
+            "name": "手动同步",
+            "enableCondition": "function condition(row) { return row && row[0]&&row[0].confirmStatus === 'confirmed' && row[0].isEnabled === '1' ;}"
+          },
+          {
+            "action": "resend",
+            "auth": "resend",
+            "name": "重新发送",
+            "enableCondition": "function condition(row) { return row && row[0]&&row[0].confirmStatus === 'rejected';}",
+            "model": "ops_data_rule_receiver_record",
+            "service": "resend",
+            "disabled": true
+          },
+          {
+            "action": "delete",
+            "model": "ops_data_rule_receiver_record",
+            "auth": "deleteRecord",
+            "service": "deleteRecord",
+            "actionAfter": "refreshTable",
+            "name": "删除",
+            "enableCondition": "function condition(row) { return row && row[0]&&row[0].confirmStatus != 'confirmed';}"
+          }
+        ],
+        "columns": [
+          {
+            "type": "switch",
+            "text": "启用状态",
+            "activeValue": "1",
+            "inactiveValue": "0",
+            "defaultValue": "1",
+            "displayName": "启用状态",
+            "name": "isEnabled",
+            "custom": true
+          },
+          {
+            "displayName": "目标对象",
+            "name": "receiverName",
+            "custom": true
+          },
+          {
+            "displayName": "目标对象别名",
+            "name": "receiverAlias",
+            "custom": true,
+            "sortable": false
+          },
+          {
+            "displayName": "接收端",
+            "name": "receiver",
+            "hidden": true
+          },
+          {
+            "displayName": "审批状态",
+            "name": "confirmStatus"
+          },
+          {
+            "displayName": "rule",
+            "name": "rule",
+            "hidden": true
+          }
+        ],
+        "tbar": [
+          {
+            "action": "create",
+            "auth": "saveReceivers",
+            "service": "saveReceivers",
+            "name": "授权接收端"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule_receiver_record",
+      "name": "规则接收端记录-表格",
+      "type": "grid"
+    },
+    "ops_data_rule_receiver_record_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "接收端名称",
+            "name": "receiverName"
+          },
+          {
+            "displayName": "接收端别名",
+            "name": "receiverAlias"
+          },
+          {
+            "displayName": "接收端",
+            "name": "receiver"
+          },
+          {
+            "displayName": "审批状态",
+            "name": "confirmStatus"
+          },
+          {
+            "type": "switch",
+            "text": "启用状态",
+            "activeValue": "1",
+            "inactiveValue": "0",
+            "defaultValue": "1",
+            "displayName": "启用状态",
+            "name": "isEnable",
+            "custom": true
+          },
+          {
+            "displayName": "rule",
+            "name": "rule"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule_receiver_record",
+      "name": "规则接收端记录-搜索",
+      "type": "search"
+    }
+  }
+}

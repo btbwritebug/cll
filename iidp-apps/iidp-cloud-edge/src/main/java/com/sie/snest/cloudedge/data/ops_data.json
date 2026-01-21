@@ -1,0 +1,262 @@
+{
+  "data": {
+    "cloud_edge_management_menu": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.cloud_edge_management_menu@Menu:master",
+        "code": "function.base.cloud_edge_management_menu",
+        "wildcard": "function.base.cloud_edge_management_menu.*",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_menu": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_menu@Menu:master",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_view_1": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_registration.ops_edge_registration_form.form:master",
+        "code": "function.base.cloud_edge_management_menu.ops_cloud_menu.ops_edge_registration_form",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_view_2": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_registration.ops_edge_registration_grid.grid:master",
+        "code": "function.base.cloud_edge_management_menu.ops_cloud_menu.ops_edge_registration_grid",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_view_3": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_registration.ops_edge_registration_grid.grid.btn.create:master",
+        "code": "function.base.cloud_edge_management_menu.ops_cloud_menu.ops_edge_registration_grid.grid.btn.create",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_view_4": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_registration.ops_edge_registration_grid.grid.btn.delete:master",
+        "code": "function.base.cloud_edge_management_menu.ops_cloud_menu.ops_edge_registration_grid.grid.btn.delete",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_view_5": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_registration.ops_edge_registration_grid.grid.btn.detail:master",
+        "code": "function.base.cloud_edge_management_menu.ops_cloud_menu.ops_edge_registration_grid.grid.btn.detail",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_view_6": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_registration.ops_edge_registration_grid.grid.btn.update:master",
+        "code": "function.base.cloud_edge_management_menu.ops_cloud_menu.ops_edge_registration_grid.grid.btn.update",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_cloud_view_7": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_registration.ops_edge_registration_search.search:master",
+        "code": "function.base.cloud_edge_management_menu.ops_cloud_menu.ops_edge_registration_search",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_menu": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_edge_menu@Menu:master",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_view_1": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_registration.ops_cloud_registration_form.form:master",
+        "code": "function.base.cloud_edge_management_menu.ops_edge_menu.ops_cloud_registration_form",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_view_2": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_registration.ops_cloud_registration_grid.grid:master",
+        "code": "function.base.cloud_edge_management_menu.ops_edge_menu.ops_cloud_registration_grid",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_view_3": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_registration.ops_cloud_registration_grid.grid.btn.create:master",
+        "code": "function.base.cloud_edge_management_menu.ops_edge_menu.ops_cloud_registration_grid.grid.btn.create",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_view_4": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_registration.ops_cloud_registration_grid.grid.btn.delete:master",
+        "code": "function.base.cloud_edge_management_menu.ops_edge_menu.ops_cloud_registration_grid.grid.btn.delete",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_view_5": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_registration.ops_cloud_registration_grid.grid.btn.detail:master",
+        "code": "function.base.cloud_edge_management_menu.ops_edge_menu.ops_cloud_registration_grid.grid.btn.detail",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_view_6": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_registration.ops_cloud_registration_grid.grid.btn.update:master",
+        "code": "function.base.cloud_edge_management_menu.ops_edge_menu.ops_cloud_registration_grid.grid.btn.update",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "ops_edge_view_7": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.ops_cloud_registration.ops_cloud_registration_search.search:master",
+        "code": "function.base.cloud_edge_management_menu.ops_edge_menu.ops_cloud_registration_search",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "View",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "api_cloud_edge_api": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge",
+        "code": "api.iidp-cloud-edge.master",
+        "wildcard": "api.iidp-cloud-edge.master.*",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "App",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "data_synchronization_menu": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.data_synchronization_menuu@Menu:master",
+        "code": "function.base.data_synchronization_menu",
+        "wildcard": "function.base.data_synchronization_menu.*",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_implementer_admin"
+      }
+    },
+    "data_synchronization_common_role_menu": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.data_synchronization_menuu@Menu:master",
+        "code": "function.base.data_synchronization_menu",
+        "wildcard": "!function.base.data_synchronization_menu",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_common"
+      }
+    },
+    "data_synchronization_rbac_role_admin_menu": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.data_synchronization_menuu@Menu:master",
+        "code": "function.base.data_synchronization_menu",
+        "wildcard": "!function.base.data_synchronization_menu",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_admin"
+      }
+    },
+    "cloud_edge_management_menu_common_role": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.cloud_edge_management_menu@Menu:master",
+        "code": "function.base.cloud_edge_management_menu",
+        "wildcard": "!function.base.cloud_edge_management_menu",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_common"
+      }
+    },
+    "cloud_edge_management_menu_admin_role": {
+      "model": "tenant_function_auth",
+      "properties": {
+        "metaId": "iidp-cloud-edge.cloud_edge_management_menu@Menu:master",
+        "code": "function.base.cloud_edge_management_menu",
+        "wildcard": "!function.base.cloud_edge_management_menu",
+        "appName": "iidp-cloud-edge",
+        "appTag": "master",
+        "type": "Menu",
+        "role": "rbac_role_admin"
+      }
+    }
+  }
+}

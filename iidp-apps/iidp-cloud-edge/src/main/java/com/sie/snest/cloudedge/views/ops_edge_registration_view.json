@@ -1,0 +1,375 @@
+{
+  "views": {
+    "ops_edge_registration_grid": {
+      "body": {
+        "buttons": [
+          {
+            "action": "preview",
+            "auth": "read",
+            "name": "详情"
+          },
+          {
+            "model": "ops_edge_registration",
+            "service": "confirm",
+            "enableCondition": "function condition(row){return row && row[0]&&(row[0].confirmStatus === 'WAITING_APPROVAL')}",
+            "auth": "update",
+            "actionAfter": "refreshTable",
+            "showPopLoading": true,
+            "name": "审核",
+            "view": {
+              "click": {
+                "openView": {
+                  "showType": "dialog",
+                  "width": "30%",
+                  "title": "确认边端申请信息",
+                  "isOpenViewRefDialog": true,
+                  "preId": "ops_cloud_menu_table_main_table",
+                  "model": "ops_edge_registration",
+                  "type": "form",
+                  "confirm": "(vm)=>{const operate = vm.$select(vm.$ds.idPre+'_column_operation');const btn = operate.data.items.find(item=>item.service === 'confirm');const table_openView=vm.$select(vm.$ds.idPre+'form_main_detail_top');const table_main = vm.$select(vm.$ds.idPre);operate.$cmd.btnReqOtherServer(table_main,btn,table_openView.$ds.originDetailFormData.id,table_openView.$ds.originDetailFormData);}",
+                  "api": {
+                    "form": {
+                      "save": {
+                        "params": {
+                          "app": "iidp-cloud-edge"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "args": {
+              "applicationId": "$row.applicationId"
+            }
+          },
+          {
+            "model": "ops_edge_registration",
+            "service": "disconnect",
+            "enableCondition": "function condition(row){return row && row[0]&&(row[0].connectionStatus === 'NORMAL' && row[0].confirmStatus == 'REGISTERED')}",
+            "auth": "update",
+            "actionAfter": "refreshTable",
+            "name": "注销",
+            "args": {
+              "applicationId": "$row.applicationId"
+            }
+          },
+          {
+            "name": "应用管理",
+            "enableCondition": "function condition(row){return row && row[0]&&(row[0].confirmStatus === 'REGISTERED') &&(row[0].connectionStatus === 'NORMAL')}",
+            "action": "applicationManagement"
+          },
+          {
+            "name": "访问边端",
+            "enableCondition": "function condition(row){return row && row[0]&&(row[0].confirmStatus === 'REGISTERED') &&(row[0].connectionStatus === 'NORMAL')}",
+            "action": "openEdge"
+          }
+        ],
+        "columns": [
+          {
+            "displayName": "申请ID",
+            "name": "applicationId",
+            "hidden": true
+          },
+          {
+            "displayName": "项目名称",
+            "name": "projectName",
+            "sortable": true
+          },
+          {
+            "displayName": "边端别名",
+            "name": "edgeAlias",
+            "sortable": true
+          },
+          {
+            "displayName": "项目描述",
+            "name": "projectDescription"
+          },
+          {
+            "displayName": "边端项目名称",
+            "name": "edgeProjectName",
+            "hidden": true
+          },
+          {
+            "displayName": "边端项目描述",
+            "name": "edgeProjectDescription",
+            "hidden": true
+          },
+          {
+            "displayName": "边端地址",
+            "name": "edgeAddress"
+          },
+          {
+            "displayName": "联系人",
+            "name": "contactPerson"
+          },
+          {
+            "displayName": "联系电话",
+            "name": "contactPhone"
+          },
+          {
+            "displayName": "边端版本",
+            "name": "edgeVersion"
+          },
+          {
+            "displayName": "边端部署方式",
+            "name": "edgeDeployType"
+          },
+          {
+            "displayName": "申请时间",
+            "name": "create_date",
+            "hidden": false
+          },
+          {
+            "displayName": "更新时间",
+            "name": "update_date",
+            "hidden": false
+          },
+          {
+            "displayName": "注册状态",
+            "name": "confirmStatus"
+          },
+          {
+            "displayName": "连接状态",
+            "name": "connectionStatus"
+          },
+          {
+            "displayName": "边端前端地址",
+            "name": "edgeProjectUrl",
+            "hidden": true
+          }
+        ],
+        "tbar": [
+          {
+            "action": "delete",
+            "auth": "delete",
+            "name": "删除"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_edge_registration",
+      "name": "边端注册信息@云端-表格",
+      "type": "grid"
+    },
+    "ops_edge_registration_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "申请ID",
+            "name": "applicationId",
+            "hidden": true
+          },
+          {
+            "displayName": "项目名称",
+            "name": "projectName"
+          },
+          {
+            "displayName": "边端别名",
+            "name": "edgeAlias"
+          },
+          {
+            "displayName": "项目描述",
+            "name": "projectDescription"
+          },
+          {
+            "displayName": "边端地址",
+            "name": "edgeAddress"
+          },
+          {
+            "displayName": "联系人",
+            "name": "contactPerson"
+          },
+          {
+            "displayName": "联系电话",
+            "name": "contactPhone"
+          },
+          {
+            "displayName": "边端版本",
+            "name": "edgeVersion"
+          },
+          {
+            "displayName": "边端部署方式",
+            "name": "edgeDeployType"
+          },
+          {
+            "displayName": "申请时间",
+            "name": "create_date"
+          },
+          {
+            "displayName": "更新时间",
+            "name": "update_date"
+          },
+          {
+            "displayName": "注册状态",
+            "name": "confirmStatus"
+          },
+          {
+            "displayName": "连接状态",
+            "name": "connectionStatus"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_edge_registration",
+      "name": "边端注册信息@云端-搜索",
+      "type": "search"
+    },
+    "ops_edge_registration_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "申请ID",
+            "disabled": true,
+            "display": false,
+            "custom": true,
+            "name": "applicationId"
+          },
+          {
+            "displayName": "项目名称",
+            "groupConf": {
+              "name": "项目信息",
+              "id": "group1"
+            },
+            "required": true,
+            "custom": true,
+            "span":24,
+            "bind_disabled": "$ds.originDetailFormData.projectName",
+            "name": "projectName"
+          },
+          {
+            "displayName": "边端别名",
+            "name": "edgeAlias",
+            "groupConf": {
+              "name": "项目信息",
+              "id": "group1"
+            },
+            "required": true,
+            "custom": true,
+            "span":24,
+            "disabled": true
+          },
+          {
+            "displayName": "项目描述",
+            "type": "textarea",
+            "rows": 4,
+            "groupConf": {
+              "name": "项目信息",
+              "id": "group1"
+            },
+            "custom": true,
+            "span":24,
+            "name": "projectDescription"
+          },
+          {
+            "displayName": "边端项目名称",
+            "disabled": true,
+            "groupConf": {
+              "name": "申请信息",
+              "id": "group2"
+            },
+            "custom": true,
+            "span":24,
+            "name": "edgeProjectName"
+          },
+          {
+            "displayName": "边端项目描述",
+            "type": "textarea",
+            "rows": 4,
+            "disabled": true,
+            "groupConf": {
+              "name": "申请信息",
+              "id": "group2"
+            },
+            "custom": true,
+            "span":24,
+            "name": "edgeProjectDescription"
+          },
+          {
+            "displayName": "边端地址",
+            "groupConf": {
+              "name": "申请信息",
+              "id": "group2"
+            },
+            "custom": true,
+            "span":24,
+            "disabled": true,
+            "name": "edgeAddress"
+          },
+          {
+            "displayName": "联系人",
+            "disabled": true,
+            "groupConf": {
+              "name": "申请信息",
+              "id": "group2"
+            },
+            "custom": true,
+            "span":24,
+            "name": "contactPerson"
+          },
+          {
+            "displayName": "联系电话",
+            "groupConf": {
+              "name": "申请信息",
+              "id": "group2"
+            },
+            "custom": true,
+            "span":24,
+            "disabled": true,
+            "name": "contactPhone"
+          },
+          {
+            "displayName": "边端版本",
+            "display": false,
+            "custom": true,
+            "disabled": true,
+            "name": "edgeVersion"
+          },
+          {
+            "displayName": "边端部署方式",
+            "display": false,
+            "custom": true,
+            "disabled": true,
+            "name": "edgeDeployType"
+          },
+          {
+            "displayName": "申请时间",
+            "display": false,
+            "custom": true,
+            "name": "create_date",
+            "disabled": true
+          },
+          {
+            "displayName": "更新时间",
+            "display": false,
+            "custom": true,
+            "name": "update_date",
+            "disabled": true
+          },
+          {
+            "displayName": "注册状态",
+            "display": false,
+            "custom": true,
+            "disabled": true,
+            "name": "confirmStatus"
+          },
+          {
+            "displayName": "连接状态",
+            "display": false,
+            "custom": true,
+            "disabled": true,
+            "name": "connectionStatus"
+          }
+        ],
+        "tabs": [],
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "ops_edge_registration",
+      "name": "边端注册信息@云端-表单",
+      "type": "form"
+    }
+  }
+}

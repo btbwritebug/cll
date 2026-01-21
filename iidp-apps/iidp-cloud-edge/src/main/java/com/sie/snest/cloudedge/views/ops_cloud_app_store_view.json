@@ -1,0 +1,230 @@
+{
+  "views": {
+    "ops_cloud_app_store_grid": {
+      "body": {
+        "buttons": [
+          {
+            "action": "preview",
+            "auth": "read",
+            "name": "详情"
+          },
+          {
+            "model": "ops_cloud_app_store",
+            "service": "cloud_install_app",
+            "auth": "update",
+            "name": "安装",
+            "actionAfter": "refreshTable"
+          },
+          {
+            "model": "ops_cloud_app_store",
+            "service": "cloud_update_app",
+            "auth": "update",
+            "name": "更新",
+            "actionAfter": "refreshTable",
+            "enableCondition": "function condition(row) { return row && row[0]&&(Array.isArray(row[0].installedEdges) && row[0].installedEdges.length > 0);}"
+        }
+        ],
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "名称",
+            "name": "display_name",
+            "sortable": true,
+            "width": "80px"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "产品线",
+            "name": "product"
+          },
+          {
+            "displayName": "分类",
+            "name": "category_ids"
+          },
+          {
+            "displayName": "类型",
+            "name": "type"
+          },
+          {
+            "displayName": "是否上架",
+            "name": "app_market"
+          },
+          {
+            "displayName": "已安装边端",
+            "name": "installedEdges"
+          },
+          {
+            "displayName": "摘要",
+            "name": "summary"
+          }
+        ],
+        "tbar": [
+          {
+            "model": "ops_cloud_app_store",
+            "service": "cloud_install_app",
+            "auth": "update",
+            "action": "cloud_install_app",
+            "icon": "iconfont icon-anzhuang",
+            "actionAfter": "refreshTable",
+            "name": "批量安装"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_cloud_app_store",
+      "name": "云端应用市场视图模型-表格",
+      "type": "grid"
+    },
+    "ops_cloud_app_store_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "名称",
+            "name": "display_name"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "产品线",
+            "name": "product"
+          },
+          {
+            "displayName": "分类",
+            "name": "category_ids"
+          },
+          {
+            "displayName": "类型",
+            "name": "type"
+          },
+          {
+            "displayName": "应用加载类型",
+            "name": "loader_type"
+          },
+          {
+            "displayName": "摘要",
+            "name": "summary"
+          },
+          {
+            "displayName": "详情",
+            "name": "description"
+          },
+          {
+            "displayName": "公司",
+            "name": "company"
+          },
+          {
+            "displayName": "作者",
+            "name": "author"
+          },
+          {
+            "displayName": "图标",
+            "name": "icon"
+          },
+          {
+            "displayName": "最新版本",
+            "name": "latest_version"
+          },
+          {
+            "displayName": "授权",
+            "name": "license"
+          },
+          {
+            "displayName": "MD5",
+            "name": "md5"
+          },
+          {
+            "displayName": "更新时间",
+            "name": "update_date"
+          },
+          {
+            "displayName": "应用jar包",
+            "name": "jar_file_id"
+          },
+          {
+            "displayName": "前端压缩包",
+            "name": "view_file_id"
+          },
+          {
+            "displayName": "已安装边端",
+            "name": "installedEdges"
+          }
+        ],
+        "tabs": [
+          {
+            "header": "应用依赖",
+            "bind_display": "${!!$ds.mainTableRowData.id}",
+            "tbar": [
+              {
+                "name": "新增",
+                "action": "createEr",
+                "auth": "create"
+              },
+              {
+                "name": "删除",
+                "action": "deleteEr",
+                "auth": "delete"
+              }
+            ],
+            "body": {
+              "type": "grid",
+              "field": "dependency_ids",
+              "columns": [
+                "name"
+              ]
+            }
+          }
+        ],
+        "showEditBtn": false,
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "ops_cloud_app_store",
+      "name": "云端应用市场视图模型-表单",
+      "type": "form"
+    },
+    "ops_cloud_app_store_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "产品线",
+            "name": "product"
+          },
+          {
+            "displayName": "类型",
+            "name": "type"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_cloud_app_store",
+      "name": "云端应用市场视图模型-搜索",
+      "type": "search"
+    }
+  }
+}

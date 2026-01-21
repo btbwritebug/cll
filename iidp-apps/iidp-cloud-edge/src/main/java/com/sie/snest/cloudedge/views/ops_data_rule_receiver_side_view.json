@@ -1,0 +1,213 @@
+{
+  "views": {
+    "ops_data_rule_receiver_side_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          },
+          {
+            "displayName": "手动同步",
+            "name": "manualSync"
+          },
+          {
+            "displayName": "定时同步",
+            "name": "scheduledSync"
+          },
+          {
+            "displayName": "实时同步",
+            "name": "realTimeSync"
+          },
+          {
+            "displayName": "规则描述",
+            "name": "ruleDescription"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule_receiver_side",
+      "name": "数据同步规则-搜索",
+      "type": "search"
+    },
+    "ops_data_rule_receiver_side_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          },
+          {
+            "displayName": "规则描述",
+            "name": "ruleDescription"
+          },
+          {
+            "displayName": "规则编码",
+            "name": "ruleCode"
+          },
+          {
+            "displayName": "模型",
+            "name": "model"
+          },
+          {
+            "displayName": "数据发送端",
+            "name": "dataSenderId"
+          },
+          {
+            "displayName": "启用状态",
+            "name": "isEnable"
+          },
+          {
+            "displayName": "手动同步",
+            "name": "manualSync"
+          },
+          {
+            "displayName": "定时同步",
+            "name": "scheduledSync"
+          },
+          {
+            "displayName": "实时同步",
+            "name": "realTimeSync"
+          },
+          {
+            "displayName": "下发范围",
+            "name": "distributionRange"
+          },
+          {
+            "displayName": "下发方式",
+            "name": "issueMethod"
+          },
+          {
+            "displayName": "作用域",
+            "name": "scope"
+          },
+          {
+            "displayName": "生效时间",
+            "name": "limited"
+          },
+          {
+            "displayName": "开始时间",
+            "name": "startTime"
+          },
+          {
+            "displayName": "结束时间",
+            "name": "endTime"
+          },
+          {
+            "displayName": "接收端策略",
+            "name": "receiverStrategy"
+          },
+          {
+            "displayName": "冲突策略",
+            "name": "conflictResolution"
+          },
+          {
+            "displayName": "异常处理",
+            "name": "exceptionHandling"
+          },
+          {
+            "displayName": "备份设置",
+            "name": "backupSetting"
+          },
+          {
+            "displayName": "失败重试次数",
+            "name": "retryTimes"
+          },
+          {
+            "displayName": "失败重试间隔",
+            "name": "retryInterval"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "审核配置",
+            "name": "auditConfig"
+          },
+          {
+            "displayName": "模型",
+            "name": "models"
+          },
+          {
+            "displayName": "审批状态",
+            "name": "confirmStatus"
+          }
+        ],
+        "tabs": [],
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule_receiver_side",
+      "name": "数据同步规则-表单",
+      "type": "form"
+    },
+    "ops_data_rule_receiver_side_grid": {
+      "body": {
+        "buttons": [
+          {
+            "action": "preview",
+            "auth": "read",
+            "name": "详情"
+          },
+          {
+            "model": "ops_data_rule_receiver_side",
+            "auth": "approve",
+            "name": "审核",
+            "action": "approve",
+            "enableCondition": "function condition(row) { return row && row[0]&&row[0].confirmStatus === 'unconfirmed'&&row[0].isEnable!= 'DELETED' ;}"
+          },
+          {
+            "model": "ops_data_rule_receiver_side",
+            "service": "delete",
+            "auth": "delete",
+            "name": "删除",
+            "actionAfter": "refreshTable"
+          }
+        ],
+        "columns": [
+          {
+            "displayName": "启用状态",
+            "name": "isEnableName"
+          },
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          },
+          {
+            "displayName": "模型",
+            "name": "models"
+          },
+          {
+            "displayName": "创建时间",
+            "name": "create_date"
+          },
+          {
+            "displayName": "更新时间",
+            "name": "update_date"
+          },
+          {
+            "displayName": "生效时间",
+            "name": "effectTimeStr"
+          },
+          {
+            "displayName": "审批状态",
+            "name": "confirmStatus"
+          },
+          {
+            "displayName": "规则描述",
+            "name": "ruleDescription"
+          }
+        ],
+        "tbar": [
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule_receiver_side",
+      "name": "数据同步规则-表格",
+      "type": "grid"
+    }
+  }
+}

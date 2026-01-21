@@ -1,0 +1,136 @@
+{
+  "views": {
+    "meta_app_store_dependency_vm_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "名称",
+            "name": "displayName"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "软删除",
+            "name": "is_delete"
+          },
+          {
+            "displayName": "meta_app_store_id",
+            "name": "meta_app_store_id"
+          }
+        ],
+        "tabs": [],
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "meta_app_store_dependency_vm",
+      "name": "应用依赖-表单",
+      "type": "form"
+    },
+    "meta_app_store_dependency_vm_grid": {
+      "body": {
+        "buttons": [
+          {
+            "action": "preview",
+            "auth": "read",
+            "name": "详情"
+          },
+          {
+            "action": "edit",
+            "auth": "update",
+            "name": "编辑"
+          }
+        ],
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag",
+            "sortable": true,
+            "width": "80px"
+          },
+          {
+            "displayName": "名称",
+            "name": "displayName"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "软删除",
+            "name": "is_delete"
+          },
+          {
+            "displayName": "meta_app_store_id",
+            "name": "meta_app_store_id"
+          }
+        ],
+        "tbar": [
+          {
+            "action": "create",
+            "auth": "create",
+            "name": "新增"
+          },
+          {
+            "action": "delete",
+            "auth": "delete",
+            "name": "删除"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "meta_app_store_dependency_vm",
+      "name": "应用依赖-表格",
+      "type": "grid"
+    },
+    "meta_app_store_dependency_vm_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "名称",
+            "name": "displayName"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "软删除",
+            "name": "is_delete"
+          },
+          {
+            "displayName": "meta_app_store_id",
+            "name": "meta_app_store_id"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "meta_app_store_dependency_vm",
+      "name": "应用依赖-搜索",
+      "type": "search"
+    }
+  }
+}

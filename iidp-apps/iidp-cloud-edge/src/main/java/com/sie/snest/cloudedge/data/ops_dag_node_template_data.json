@@ -1,0 +1,158 @@
+{
+  "data": {
+    "node1001": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "checkModel",
+        "code": "checkModel",
+        "name": "模型检验",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"checkModel\"}"
+      }
+    },
+    "node1002": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "countPage",
+        "code": "countPage",
+        "name": "分页",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"countPage\",\"subDagCode\": \"DagExportAvro\"}"
+      }
+    },
+    "node1003": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "calculatePage",
+        "code": "calculatePage",
+        "name": "计算分页",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"calculatePage\",\"pageSize\": \"1000\"}"
+      }
+    },
+    "node1004": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "exportAvroByPage",
+        "code": "exportAvroByPage",
+        "name": "导出数据文件",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"exportAvroByPage\"}"
+      }
+    },
+    "node1005": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "zipAvro",
+        "code": "zipAvro",
+        "name": "压缩打包avro文件",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"zipAvro\"}"
+      }
+    },
+    "node1006": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "uploadAvroZip",
+        "code": "uploadAvroZip",
+        "name": "上传压缩包",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"uploadAvroZip\"}"
+      }
+    },
+    "node1010": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "proxyImport",
+        "code": "proxyImport",
+        "name": "代理执行数据导入",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"proxyImport\",\"subDagCode\": \"DagProxyImport\"}"
+      }
+    },
+    "node1012": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "backupData",
+        "code": "backupData",
+        "name": "备份数据文件",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"backUpData\",\"subDagCode\": \"DagBackupData\"}"
+      }
+    },
+    "node1013": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "downloadAvroZip",
+        "code": "downloadAvroZip",
+        "name": "下载数据文件",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"downloadAvroZip\"}"
+      }
+    },
+    "node1014": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "unzipAvro",
+        "code": "unzipAvro",
+        "name": "解压avro数据",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"unzipAvro\",\"subDagCode\": \"DagImportAvroData\"}"
+      }
+    },
+    "node1015": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "importAvroData",
+        "code": "importAvroData",
+        "name": "Avro数据入库",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"importAvroData\"}"
+      }
+    },
+    "node1016": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "loadRemoteData",
+        "code": "loadRemoteData",
+        "name": "远程数据入库",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"loadRemoteData\",\"callbackAddressName\": \"myAddress\"}"
+      }
+    },
+    "node1017": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "clearData",
+        "code": "clearData",
+        "name": "清理数据",
+        "description": "",
+        "type": "model",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"ops_data_synchronizer\",\"serviceName\": \"clearData\"}"
+      }
+    },
+    "node0010": {
+      "model": "dag_node_template",
+      "properties": {
+        "id": "engineProxy",
+        "code": "engineProxy",
+        "name": "远程调用引擎",
+        "description": "",
+        "type": "engineProxy",
+        "config": "{\"appName\": \"iidp-cloud-edge\",\"modelName\": \"dag_execution_node\",\"serviceName\": \"pub_remoteSchedule\",\"proxyAddressName\": \"address\",\"callbackAddressName\": \"myAddress\"}"
+      }
+    }
+  }
+}

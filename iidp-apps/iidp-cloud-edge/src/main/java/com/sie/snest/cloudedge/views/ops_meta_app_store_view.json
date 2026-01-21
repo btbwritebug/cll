@@ -1,0 +1,348 @@
+{
+  "views": {
+    "ops_meta_app_store_vm_grid": {
+      "body": {
+        "buttons": [
+          {
+            "action": "preview",
+            "auth": "read",
+            "name": "详情"
+          },
+          {
+            "model": "ops_meta_app_store_vm",
+            "service": "edge_install_app",
+            "auth": "update",
+            "icon": "iconfont icon-anzhuang",
+            "enableCondition": "function condition(row) { return row && row[0]&&(row[0].state === 'installable' && row[0].app_market === 'up');}",
+            "action": "edge_install_app",
+            "name": "安装",
+            "args": {
+              "appList": [
+                "$row.name"
+              ],
+              "edgeList": [
+                {
+                  "replicas": "$row.replicas",
+                  "svcName": "$row.svcName",
+                  "applicationId": "$row.applicationId"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": [
+          {
+            "displayName": "项目名称",
+            "name": "projectName",
+            "hidden": true
+          },
+          {
+            "displayName": "申请ID",
+            "name": "applicationId",
+            "sortable": true,
+            "width": "80px",
+            "hidden": true
+          },
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "名称",
+            "name": "display_name"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "产品线",
+            "name": "product"
+          },
+          {
+            "displayName": "分类",
+            "name": "category_ids"
+          },
+          {
+            "displayName": "类型",
+            "name": "type"
+          },
+          {
+            "displayName": "状态",
+            "name": "state"
+          },
+          {
+            "displayName": "是否上架",
+            "name": "app_market"
+          },
+          {
+            "displayName": "摘要",
+            "name": "summary"
+          },
+          {
+            "displayName": "latest_version",
+            "name": "latest_version",
+            "hidden": true
+          },
+          {
+            "displayName": "description",
+            "name": "description",
+            "hidden": true
+          },
+          {
+            "displayName": "author",
+            "name": "author",
+            "hidden": true
+          },
+          {
+            "displayName": "company",
+            "name": "company",
+            "hidden": true
+          },
+          {
+            "displayName": "weight",
+            "name": "weight",
+            "hidden": true
+          },
+          {
+            "displayName": "url",
+            "name": "url",
+            "hidden": true
+          },
+          {
+            "displayName": "icon",
+            "name": "icon",
+            "hidden": true
+          },
+          {
+            "displayName": "application",
+            "name": "application",
+            "hidden": true
+          },
+          {
+            "displayName": "license",
+            "name": "license",
+            "hidden": true
+          },
+          {
+            "displayName": "md5",
+            "name": "md5",
+            "hidden": true
+          },
+          {
+            "displayName": "view_file_id",
+            "name": "view_file_id",
+            "hidden": true
+          },
+          {
+            "displayName": "source",
+            "name": "source",
+            "hidden": true
+          },
+          {
+            "displayName": "loader_type",
+            "name": "loader_type",
+            "hidden": true
+          },
+          {
+            "displayName": "id_delete",
+            "name": "id_delete",
+            "hidden": true
+          },
+          {
+            "displayName": "kind",
+            "name": "kind",
+            "hidden": true
+          }
+        ],
+        "tbar": [
+          {
+            "icon": "iconfont icon-anzhuang",
+            "model": "ops_meta_app_store_vm",
+            "service": "edge_install_app",
+            "auth": "update",
+            "action": "edge_install_app",
+            "name": "安装"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_meta_app_store_vm",
+      "name": "应用市场视图模型-表格",
+      "type": "grid"
+    },
+    "ops_meta_app_store_vm_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "项目名称",
+            "name": "projectName",
+            "display": false,
+            "custom": true
+          },
+          {
+            "displayName": "申请ID",
+            "name": "applicationId",
+            "display": false,
+            "custom": true
+          },
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "名称",
+            "name": "display_name"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "版本",
+            "name": "version"
+          },
+          {
+            "displayName": "产品线",
+            "name": "product"
+          },
+          {
+            "displayName": "分类",
+            "name": "category_ids"
+          },
+          {
+            "displayName": "类型",
+            "name": "type"
+          },
+          {
+            "displayName": "状态",
+            "name": "state"
+          },
+          {
+            "displayName": "是否上架",
+            "name": "app_market"
+          },
+          {
+            "displayName": "摘要",
+            "name": "summary"
+          },
+          {
+            "displayName": "latest_version",
+            "name": "latest_version",
+            "hidden": true
+          },
+          {
+            "displayName": "description",
+            "name": "description",
+            "hidden": true
+          },
+          {
+            "displayName": "author",
+            "name": "author",
+            "hidden": true
+          },
+          {
+            "displayName": "company",
+            "name": "company",
+            "hidden": true
+          },
+          {
+            "displayName": "weight",
+            "name": "weight",
+            "hidden": true
+          },
+          {
+            "displayName": "url",
+            "name": "url",
+            "hidden": true
+          },
+          {
+            "displayName": "icon",
+            "name": "icon",
+            "hidden": true
+          },
+          {
+            "displayName": "application",
+            "name": "application",
+            "hidden": true
+          },
+          {
+            "displayName": "license",
+            "name": "license",
+            "hidden": true
+          },
+          {
+            "displayName": "jar_file_id",
+            "name": "jar_file_id",
+            "hidden": true
+          },
+          {
+            "displayName": "md5",
+            "name": "md5",
+            "hidden": true
+          },
+          {
+            "displayName": "view_file_id",
+            "name": "view_file_id",
+            "hidden": true
+          },
+          {
+            "displayName": "source",
+            "name": "source",
+            "hidden": true
+          },
+          {
+            "displayName": "loader_type",
+            "name": "loader_type",
+            "hidden": true
+          },
+          {
+            "displayName": "id_delete",
+            "name": "id_delete",
+            "hidden": true
+          },
+          {
+            "displayName": "kind",
+            "name": "kind",
+            "hidden": true
+          }
+        ],
+        "tabs": [],
+        "showEditBtn": false,
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "ops_meta_app_store_vm",
+      "name": "应用市场视图模型-表单",
+      "type": "form"
+    },
+    "ops_meta_app_store_vm_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "名称",
+            "name": "display_name"
+          },
+          {
+            "displayName": "是否上架",
+            "name": "app_market"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_meta_app_store_vm",
+      "name": "应用市场视图模型-搜索",
+      "type": "search"
+    }
+  }
+}

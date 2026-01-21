@@ -1,0 +1,418 @@
+{
+  "views": {
+    "ops_meta_app_vm_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "安装状态",
+            "name": "state"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_meta_app_vm",
+      "name": "应用市场视图模型-搜索",
+      "type": "search"
+    },
+    "ops_meta_app_vm_grid": {
+      "body": {
+        "buttons": [
+          {
+            "model": "ops_meta_app_vm",
+            "enableCondition": "function condition(row) { return row && row[0]&&(row[0].state === 'updatable');}",
+            "service": "updateApp",
+            "args": {
+              "appList": [
+                "$row.name"
+              ],
+              "edgeList": [
+                {
+                  "applicationId": "$row.applicationId"
+                }
+              ]
+            },
+            "auth": "updateApp",
+            "name": "更新",
+            "actionAfter": "refreshTable"
+          },
+          {
+            "model": "ops_meta_app_vm",
+            "service": "uninstallApp",
+            "auth": "uninstallApp",
+            "args": {
+              "appList": [
+                "$row.name"
+              ],
+              "edgeList": [
+                {
+                  "applicationId": "$row.applicationId"
+                }
+              ],
+              "ids": [
+                "$row.id"
+              ]
+            },
+            "enableCondition": "function condition(row) { return row && row[0] && row[0].source != 'base'&&(row[0].state === 'installed' || row[0].state === 'installing' ||row[0].state === 'updatable');}",
+            "name": "卸载",
+            "actionAfter": "refreshTable"
+          },
+          {
+            "model": "ops_meta_app_vm",
+            "service": "refreshApp",
+            "auth": "update",
+            "args": {
+              "applicationId": "$row.applicationId",
+              "ids": [
+                "$row.id"
+              ]
+            },
+            "enableCondition": "function condition(row) { return row && row[0]&&(row[0].state === 'installed'||row[0].state === 'updatable');}",
+            "name": "更新数据"
+          },
+          {
+            "model": "ops_meta_app_vm",
+            "service": "resetSeedData",
+            "auth": "resetSeedData",
+            "args": {
+              "applicationId": "$row.applicationId",
+              "ids": [
+                "$row.id"
+              ]
+            },
+            "enableCondition": "function condition(row) { return row && row[0]&&(row[0].state === 'installed'||row[0].state === 'updatable');}",
+            "name": "重置种子数据"
+          }
+        ],
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "显示名称",
+            "name": "display_name",
+            "sortable": true,
+            "width": "80px"
+          },
+          {
+            "displayName": "来源",
+            "name": "source"
+          },
+          {
+            "displayName": "安装状态",
+            "name": "state"
+          },
+          {
+            "displayName": "产品线",
+            "name": "product"
+          },
+          {
+            "displayName": "分类",
+            "name": "category_ids"
+          },
+          {
+            "displayName": "摘要",
+            "name": "summary"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "md5",
+            "name": "md5"
+          },
+          {
+            "displayName": "version",
+            "name": "version",
+            "hidden": true
+          },
+          {
+            "displayName": "url",
+            "name": "url",
+            "hidden": true
+          },
+          {
+            "displayName": "description",
+            "name": "description",
+            "hidden": true
+          },
+          {
+            "displayName": "author",
+            "name": "author",
+            "hidden": true
+          },
+          {
+            "displayName": "company",
+            "name": "company",
+            "hidden": true
+          },
+          {
+            "displayName": "weight",
+            "name": "weight",
+            "hidden": true
+          },
+          {
+            "displayName": "icon",
+            "name": "icon",
+            "hidden": true
+          },
+          {
+            "displayName": "latest_version",
+            "name": "latest_version",
+            "hidden": true
+          },
+          {
+            "displayName": "application",
+            "name": "application",
+            "hidden": true
+          },
+          {
+            "displayName": "license",
+            "name": "license",
+            "hidden": true
+          },
+          {
+            "displayName": "meta_app_store_id",
+            "name": "meta_app_store_id",
+            "hidden": true
+          },
+          {
+            "displayName": "model_ids",
+            "name": "model_ids",
+            "hidden": true
+          },
+          {
+            "displayName": "dependency_ids",
+            "name": "dependency_ids",
+            "hidden": true
+          },
+          {
+            "displayName": "jar_file_id",
+            "name": "jar_file_id",
+            "hidden": true
+          },
+          {
+            "displayName": "jar_file",
+            "name": "jar_file",
+            "hidden": true
+          },
+          {
+            "displayName": "view_file_id",
+            "name": "view_file_id",
+            "hidden": true
+          },
+          {
+            "displayName": "view_file",
+            "name": "view_file",
+            "hidden": true
+          },
+          {
+            "displayName": "type",
+            "name": "type",
+            "hidden": true
+          },
+          {
+            "displayName": "loader_type",
+            "name": "loader_type",
+            "hidden": true
+          },
+          {
+            "displayName": "kind",
+            "name": "kind",
+            "hidden": true
+          },
+          {
+            "displayName": "is_delete",
+            "name": "is_delete",
+            "hidden": true
+          },
+          {
+            "displayName": "is_primary",
+            "name": "is_primary",
+            "hidden": true
+          },
+          {
+            "displayName": "更新时间",
+            "name": "update_date"
+          }
+        ],
+        "tbar": [],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_meta_app_vm",
+      "name": "应用市场视图模型-表格",
+      "type": "grid"
+    },
+    "ops_meta_app_vm_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "name"
+          },
+          {
+            "displayName": "显示名称",
+            "name": "display_name",
+            "sortable": true,
+            "width": "80px"
+          },
+          {
+            "displayName": "来源",
+            "name": "source"
+          },
+          {
+            "displayName": "安装状态",
+            "name": "state"
+          },
+          {
+            "displayName": "产品线",
+            "name": "product"
+          },
+          {
+            "displayName": "分类",
+            "name": "category_ids"
+          },
+          {
+            "displayName": "摘要",
+            "name": "summary"
+          },
+          {
+            "displayName": "标签",
+            "name": "tag"
+          },
+          {
+            "displayName": "md5",
+            "name": "md5"
+          },
+          {
+            "displayName": "version",
+            "name": "version",
+            "hidden": true
+          },
+          {
+            "displayName": "url",
+            "name": "url",
+            "hidden": true
+          },
+          {
+            "displayName": "description",
+            "name": "description",
+            "hidden": true
+          },
+          {
+            "displayName": "author",
+            "name": "author",
+            "hidden": true
+          },
+          {
+            "displayName": "company",
+            "name": "company",
+            "hidden": true
+          },
+          {
+            "displayName": "weight",
+            "name": "weight",
+            "hidden": true
+          },
+          {
+            "displayName": "icon",
+            "name": "icon",
+            "hidden": true
+          },
+          {
+            "displayName": "latest_version",
+            "name": "latest_version",
+            "hidden": true
+          },
+          {
+            "displayName": "application",
+            "name": "application",
+            "hidden": true
+          },
+          {
+            "displayName": "license",
+            "name": "license",
+            "hidden": true
+          },
+          {
+            "displayName": "meta_app_store_id",
+            "name": "meta_app_store_id",
+            "hidden": true
+          },
+          {
+            "displayName": "model_ids",
+            "name": "model_ids",
+            "hidden": true
+          },
+          {
+            "displayName": "dependency_ids",
+            "name": "dependency_ids",
+            "hidden": true
+          },
+          {
+            "displayName": "jar_file_id",
+            "name": "jar_file_id",
+            "hidden": true
+          },
+          {
+            "displayName": "jar_file",
+            "name": "jar_file",
+            "hidden": true
+          },
+          {
+            "displayName": "view_file_id",
+            "name": "view_file_id",
+            "hidden": true
+          },
+          {
+            "displayName": "view_file",
+            "name": "view_file",
+            "hidden": true
+          },
+          {
+            "displayName": "type",
+            "name": "type",
+            "hidden": true
+          },
+          {
+            "displayName": "loader_type",
+            "name": "loader_type",
+            "hidden": true
+          },
+          {
+            "displayName": "kind",
+            "name": "kind",
+            "hidden": true
+          },
+          {
+            "displayName": "is_delete",
+            "name": "is_delete",
+            "hidden": true
+          },
+          {
+            "displayName": "is_primary",
+            "name": "is_primary",
+            "hidden": true
+          },
+          {
+            "displayName": "更新时间",
+            "name": "update_date"
+          }
+        ],
+        "tabs": [],
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "ops_meta_app_vm",
+      "name": "应用市场视图模型-表单",
+      "type": "form"
+    }
+  }
+}

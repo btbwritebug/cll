@@ -1,0 +1,80 @@
+{
+  "views": {
+    "ops_log_data_rule_grid": {
+      "body": {
+        "buttons": [
+          {
+            "model": "ops_log_data_rule",
+            "service": "showLog",
+            "auth": "search",
+            "name": "查看日志"
+          }
+        ],
+        "columns": [
+          {
+            "displayName": "任务ID",
+            "name": "viewTaskId"
+          },
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          },
+          {
+            "displayName": "模型",
+            "name": "modelName"
+          },
+          {
+            "displayName": "接收端",
+            "name": "receiverName"
+          },
+          {
+            "displayName": "执行时间",
+            "name": "startTime"
+          },
+          {
+            "displayName": "结束时间",
+            "name": "endTime"
+          },
+          {
+            "displayName": "执行结果",
+            "name": "status"
+          }
+        ],
+        "tbar": [
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_log_data_rule",
+      "name": "执行日志-表格",
+      "type": "grid"
+    },
+    "ops_log_data_rule_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          },
+          {
+            "displayName": "模型",
+            "name": "modelName"
+          },
+          {
+            "displayName": "接收端",
+            "name": "receiverName"
+          },
+          {
+            "displayName": "执行结果",
+            "name": "status"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_log_data_rule",
+      "name": "DAG日志记录-搜索",
+      "type": "search"
+    }
+  }
+}

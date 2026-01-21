@@ -1,0 +1,43 @@
+{
+  "data": {
+    "DagExportAvro": {
+      "model": "dag_template",
+      "properties": {
+        "id": "DagExportAvro",
+        "code": "DagExportAvro",
+        "name": "导出avro文件流程",
+        "description": "",
+        "type": "auto",
+        "nodes": "[{\"id\":\"exportAvroByPage\",\"code\":\"exportAvroByPage\",\"name\":\"导出数据文件\",\"description\":\"\",\"type\":\"model\",\"config\":{\"appName\":\"iidp-cloud-edge\",\"modelName\":\"ops_data_synchronizer\",\"serviceName\":\"exportAvroByPage\"}}]",
+        "edges": "[]",
+        "config": "{}"
+      }
+    },
+    "DagBackUpData": {
+      "model": "dag_template",
+      "properties": {
+        "id": "DagBackupData",
+        "code": "DagBackupData",
+        "name": "备份数据流程",
+        "description": "",
+        "type": "auto",
+        "nodes": "[{\"id\":\"countPage\",\"code\":\"countPage\",\"name\":\"分页\",\"description\":\"\",\"type\":\"model\",\"config\":{\"modelName\":\"ops_data_synchronizer\",\"serviceName\":\"countPage\",\"subDagCode\":\"DagExportAvro\"}},{\"id\":\"zipAvro\",\"code\":\"zipAvro\",\"name\":\"压缩打包avro文件\",\"description\":\"\",\"type\":\"model\",\"config\":{\"modelName\":\"ops_data_synchronizer\",\"serviceName\":\"zipAvro\"}},{\"id\":\"uploadAvroZip\",\"code\":\"uploadAvroZip\",\"name\":\"上传压缩包\",\"description\":\"\",\"type\":\"model\",\"config\":{\"modelName\":\"ops_data_synchronizer\",\"serviceName\":\"uploadAvroZip\"}}]",
+        "edges": "[{\"source\":\"countPage\",\"target\":\"zipAvro\"},{\"source\":\"zipAvro\",\"target\":\"uploadAvroZip\"}]",
+        "config": "{}"
+      }
+    },
+    "DagImportAvroData": {
+      "model": "dag_template",
+      "properties": {
+        "id": "DagImportAvroData",
+        "code": "DagImportAvroData",
+        "name": "导入avro文件流程",
+        "description": "",
+        "type": "auto",
+        "nodes": "[{\"id\":\"importAvroData\",\"code\":\"importAvroData\",\"name\":\"Avro数据入库\",\"description\":\"\",\"type\":\"model\",\"config\":{\"appName\":\"iidp-cloud-edge\",\"modelName\":\"ops_data_synchronizer\",\"serviceName\":\"importAvroData\"}}]",
+        "edges": "[]",
+        "config": "{}"
+      }
+    }
+  }
+}

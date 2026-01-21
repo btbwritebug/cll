@@ -1,0 +1,80 @@
+{
+  "views": {
+    "ops_edge_registration_vm_app_grid": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "申请ID",
+            "name": "applicationId",
+            "hidden": true
+          },
+          {
+            "displayName": "项目名称",
+            "name": "projectName"
+          },
+          {
+            "displayName": "边端别名",
+            "name": "edgeAlias"
+          },
+          {
+            "displayName": "项目描述",
+            "name": "projectDescription"
+          },
+          {
+            "displayName": "边端部署方式",
+            "name": "edgeDeployType"
+          },
+          {
+            "displayName": "版本",
+            "name": "appVersion"
+          },
+          {
+            "displayName": "状态",
+            "name": "state"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_edge_registration_vm",
+      "name": "边端扩展应用-表格",
+      "type": "grid"
+    },
+    "ops_edge_registration_vm_service_node_grid": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "申请ID",
+            "name": "applicationId",
+            "hidden": true
+          },
+          {
+            "displayName": "项目名称",
+            "name": "projectName"
+          },
+          {
+            "displayName": "边端别名",
+            "name": "edgeAlias"
+          },
+          {
+            "displayName": "项目描述",
+            "name": "projectDescription"
+          },
+          {
+            "displayName": "边端部署方式",
+            "name": "edgeDeployType"
+          },
+          {
+            "displayName": "服务/节点",
+            "name": "nodeList"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_edge_registration_vm",
+      "name": "边端扩展服务节点-表格",
+      "type": "grid"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "loaders": {
+    "API": "com.sie.snest.engine.loaders.ApiLoader",
+    "SDK": "com.sie.snest.sdk.loaders.SdkLoader"
+  },
+  "apiToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbiIsImlhdCI6MTY1NzYxMjkxMywiZXhwIjoxNjczMTY0OTEzfQ.t3aVGT6YszNdxgPq0mbrcudAat7vzyLdhfLw1J8X7jbEbdhQ_RvuHqb3MOUTn2CRE2uWCq4RCvqLo8f50vv9Tz6G0BMNZEP6rfVKAHF1NPR8GO4zAzk5Hqf5qKK8qmZbjxeVBKqyFTHW5ynFGXEa1wiYLc4-ukZxhItd3AbV2Zw",
+  "apps": {
+    "SDK": [
+      "sie-snest-base-v2.3.0.RELEASE.jar",
+      "sie-snest-file-v2.3.0.RELEASE.jar",
+      "sie-snest-dict-v2.3.0.RELEASE.jar",
+      "sie-snest-cache-v2.3.0.RELEASE.jar",
+      "sie-snest-config-v2.0.0.RELEASE.jar",
+      "sie-snest-tenant-v2.3.5-RELEASE.jar",
+      "sie-snest-log-2.1-SNAPSHOT.jar",
+      "iidp-cloud-edge-v2.0.0-SNAPSHOT.jar",
+      "iidp-cloud-edge-demo-a-v2.0.0-SNAPSHOT.jar"
+    ]
+  }
+}

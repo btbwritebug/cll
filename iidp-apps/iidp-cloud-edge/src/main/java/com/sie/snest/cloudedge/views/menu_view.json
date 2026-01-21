@@ -1,0 +1,85 @@
+{
+  "menus": {
+    "cloud_edge_management_menu": {
+      "sequence": "99",
+      "view": "empty",
+      "name": "cloud_edge_management_menu",
+      "display_name": "云边管理",
+      "active": true
+    },
+    "cloud_management_menu": {
+      "sequence": "1",
+      "view": "empty",
+      "name": "cloud_management_menu",
+      "display_name": "云端管理",
+      "active": true,
+      "parent_ids": {
+        "@ref": "cloud_edge_management_menu"
+      }
+    },
+    "ops_cloud_menu": {
+      "sequence": "1",
+      "name": "ops_cloud_menu",
+      "display_name": "边端项目管理",
+      "model": "ops_edge_registration",
+      "view": "ops_edge_registration_grid,ops_edge_registration_search,ops_edge_registration_form",
+      "active": true,
+      "parent_ids": {
+        "@ref": "cloud_management_menu"
+      }
+    },
+    "ops_cloud_app_store_menu": {
+      "sequence": "2",
+      "name": "ops_cloud_app_store_menu",
+      "display_name": "云端应用市场",
+      "model": "ops_cloud_app_store",
+      "view": "ops_cloud_app_store_grid,ops_cloud_app_store_form,ops_cloud_app_store_search",
+      "active": true,
+      "parent_ids": {
+        "@ref": "cloud_management_menu"
+      }
+    },
+    "ops_edge_menu": {
+      "sequence": "2",
+      "name": "ops_edge_menu",
+      "model": "ops_cloud_registration",
+      "view": "empty",
+      "display_name": "边端申请",
+      "active": true,
+      "parent_ids": {
+        "@ref": "cloud_edge_management_menu"
+      }
+    },
+    "data_synchronization_menu": {
+      "sequence": "100",
+      "view": "empty",
+      "name": "data_synchronization_menu",
+      "display_name": "数据协同",
+      "active": true
+    },
+    "rule_management_menu": {
+      "sequence": "1",
+      "model": "ops_data_rule",
+      "view": "ops_data_rule_grid,ops_data_rule_form,ops_data_rule_search",
+      "name": "rule_management_menu",
+      "display_name": "规则管理",
+      "active": true,
+      "parent_ids": {
+        "@ref": "data_synchronization_menu"
+      }
+    },
+    "execution_log_menu": {
+      "sequence": "2",
+      "model": "ops_log_data_rule",
+      "view": "ops_log_data_rule_grid,ops_log_data_rule_search",
+      "name": "execution_log_menu",
+      "display_name": "执行日志",
+      "active": true,
+      "parent_ids": {
+        "@ref": "data_synchronization_menu"
+      }
+    }
+  }
+}
+
+

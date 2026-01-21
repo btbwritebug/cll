@@ -1,0 +1,97 @@
+{
+  "views": {
+    "ops_log_batch_install_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "应用",
+            "name": "appName"
+          },
+          {
+            "displayName": "边端",
+            "name": "projectName"
+          },
+          {
+            "displayName": "边端别名",
+            "name": "edgeAlias"
+          },
+          {
+            "displayName": "安装时间",
+            "name": "create_date"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_log_batch_install",
+      "name": "批量安装记录-搜索",
+      "type": "search"
+    },
+    "ops_log_batch_install_grid": {
+      "body": {
+        "buttons": [
+          {
+            "model": "ops_log_batch_install",
+            "service": "edgeSearch",
+            "auth": "search",
+            "name": "安装详情"
+          }
+        ],
+        "columns": [
+          {
+            "displayName": "安装时间",
+            "name": "create_date",
+            "hidden": false
+          },
+          {
+            "displayName": "应用",
+            "name": "appName"
+          },
+          {
+            "displayName": "边端",
+            "name": "projectName"
+          },
+          {
+            "displayName": "边端别名",
+            "name": "edgeAlias"
+          },
+          {
+            "displayName": "版本详情",
+            "name": "appVersion"
+          },
+          {
+            "displayName": "安装状态",
+            "name": "status",
+            "hidden": true
+          },
+          {
+            "displayName": "跟踪ID",
+            "name": "traceId",
+            "hidden": true
+          },
+          {
+            "displayName": "失败消息",
+            "name": "errorMsg",
+            "hidden": true
+          },
+          {
+            "displayName": "安装详情",
+            "name": "detailMsg",
+            "hidden": true
+          },
+          {
+            "displayName": "边端注册ID",
+            "name": "applicationId",
+            "hidden": true
+          }
+        ],
+        "tbar": [],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_log_batch_install",
+      "name": "批量安装记录-表格",
+      "type": "grid"
+    }
+  }
+}

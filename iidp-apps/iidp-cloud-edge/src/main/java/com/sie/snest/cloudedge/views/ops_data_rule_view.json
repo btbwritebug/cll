@@ -1,0 +1,301 @@
+{
+  "views": {
+    "ops_data_rule_form": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          },
+          {
+            "displayName": "规则描述",
+            "name": "ruleDescription"
+          },
+          {
+            "displayName": "规则编码",
+            "name": "ruleCode"
+          },
+          {
+            "displayName": "应用",
+            "name": "app"
+          },
+          {
+            "displayName": "模型",
+            "name": "model"
+          },
+          {
+            "displayName": "启用状态",
+            "name": "isEnable"
+          },
+          {
+            "displayName": "手动同步",
+            "name": "manualSync"
+          },
+          {
+            "displayName": "定时同步",
+            "name": "scheduledSync"
+          },
+          {
+            "displayName": "实时同步",
+            "name": "realTimeSync"
+          },
+          {
+            "displayName": "下发范围",
+            "name": "distributionRange"
+          },
+          {
+            "displayName": "下发方式",
+            "name": "issueMethod"
+          },
+          {
+            "displayName": "作用域",
+            "name": "scope"
+          },
+          {
+            "displayName": "生效时间",
+            "name": "limited"
+          },
+          {
+            "displayName": "开始时间",
+            "name": "startTime"
+          },
+          {
+            "displayName": "结束时间",
+            "name": "endTime"
+          },
+          {
+            "displayName": "接收端策略",
+            "name": "receiverStrategy"
+          },
+          {
+            "displayName": "冲突策略",
+            "name": "conflictResolution"
+          },
+          {
+            "displayName": "异常处理",
+            "name": "exceptionHandling"
+          },
+          {
+            "displayName": "备份设置",
+            "name": "backupSetting"
+          },
+          {
+            "displayName": "失败重试次数",
+            "name": "retryTimes"
+          },
+          {
+            "displayName": "失败重试间隔",
+            "name": "retryInterval"
+          },
+          {
+            "displayName": "审核配置",
+            "name": "auditConfig"
+          }
+        ],
+        "tabs": [],
+        "type": "form"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule",
+      "name": "数据同步规则-表单",
+      "type": "form"
+    },
+    "ops_data_rule_search": {
+      "body": {
+        "columns": [
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          }
+        ],
+        "type": "search"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule",
+      "name": "数据同步规则-搜索",
+      "type": "search"
+    },
+    "ops_data_rule_grid": {
+      "body": {
+        "buttons": [
+          {
+            "action": "preview",
+            "auth": "read",
+            "name": "详情"
+          },
+          {
+            "model": "ops_data_rule",
+            "auth": "update",
+            "name": "授权",
+            "action": "empower"
+          },
+          {
+            "model": "ops_data_rule",
+            "action": "jump_log",
+            "auth": "search",
+            "name": "日志"
+          },
+          {
+            "model": "ops_data_rule",
+            "service": "deleteRule",
+            "auth": "deleteRule",
+            "name": "删除",
+            "actionAfter": "refreshTable"
+          },
+          {
+            "model": "ops_data_rule",
+            "action": "syncData",
+            "auth": "update",
+            "name": "手动同步",
+            "enableCondition": "function condition(row) { return row && row[0]&&row[0].manualSync&& row[0].isEnable === '1' && row[0].receiversList.length>0;}"
+        }
+        ],
+        "columns": [
+          {
+            "type": "switch",
+            "text": "启用状态",
+            "activeValue": "1",
+            "inactiveValue": "0",
+            "defaultValue": "1",
+            "displayName": "启用状态",
+            "name": "isEnable",
+            "custom": true
+          },
+          {
+            "displayName": "规则名称",
+            "name": "ruleName"
+          },
+          {
+            "displayName": "模型",
+            "name": "models"
+          },
+          {
+            "displayName": "目标对象",
+            "name": "receiversList"
+          },
+          {
+            "displayName": "创建时间",
+            "name": "create_date",
+            "hidden": false
+          },
+          {
+            "displayName": "更新时间",
+            "name": "update_date",
+            "hidden": false
+          },
+          {
+            "displayName": "限时",
+            "name": "limited",
+            "hidden": true
+          },
+          {
+            "displayName": "生效时间",
+            "name": "effectTimeStr"
+          },
+          {
+            "displayName": "开始时间",
+            "name": "startTime",
+            "hidden": true
+          },
+          {
+            "displayName": "结束时间",
+            "name": "endTime",
+            "hidden": true
+          },
+          {
+            "displayName": "规则编码",
+            "name": "ruleCode",
+            "hidden": true
+          },
+          {
+            "displayName": "手动同步",
+            "name": "manualSync",
+            "hidden": true
+          },
+          {
+            "displayName": "定时同步",
+            "name": "scheduledSync",
+            "hidden": true
+          },
+          {
+            "displayName": "实时同步",
+            "name": "realTimeSync",
+            "hidden": true
+          },
+          {
+            "displayName": "下发范围",
+            "name": "distributionRange",
+            "hidden": true
+          },
+          {
+            "displayName": "下发方式",
+            "name": "issueMethod",
+            "hidden": true
+          },
+          {
+            "displayName": "作用域",
+            "name": "scope",
+            "hidden": true
+          },
+          {
+            "displayName": "接收端策略",
+            "name": "receiverStrategy",
+            "hidden": true
+          },
+          {
+            "displayName": "冲突策略",
+            "name": "conflictResolution",
+            "hidden": true
+          },
+          {
+            "displayName": "异常处理",
+            "name": "exceptionHandling",
+            "hidden": true
+          },
+          {
+            "displayName": "备份设置",
+            "name": "backupSetting",
+            "hidden": true
+          },
+          {
+            "displayName": "失败重试次数",
+            "name": "retryTimes",
+            "hidden": true
+          },
+          {
+            "displayName": "失败重试间隔",
+            "name": "retryInterval",
+            "hidden": true
+          },
+          {
+            "displayName": "审核配置",
+            "name": "auditConfig",
+            "hidden": true
+          },
+          {
+            "displayName": "存储",
+            "name": "modelIds",
+            "hidden": true
+          },
+          {
+            "displayName": "描述",
+            "name": "ruleDescription",
+            "custom": true
+          }
+        ],
+        "tbar": [
+          {
+            "action": "create",
+            "auth": "create",
+            "name": "新增规则"
+          }
+        ],
+        "type": "grid"
+      },
+      "mode": "primary",
+      "model": "ops_data_rule",
+      "name": "数据同步规则-表格",
+      "type": "grid"
+    }
+  }
+}
